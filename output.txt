@@ -1,0 +1,61 @@
+=== BROKEN AUTHENTICATION ASSIGNMENT - TEST OUTPUT ===
+Email Used: sonkardheeraj544@gmail.com
+Date: Wed Feb 11 23:17:34 IST 2026
+
+===========================================
+STEP 1: LOGIN
+===========================================
+Command:
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sonkardheeraj544@gmail.com","password":"password123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"0hhsrr"}
+
+Server Terminal Output:
+[CHECK SERVER TERMINAL] - [OTP] Session 0hhsrr generated: 750948
+
+===========================================
+STEP 2: VERIFY OTP
+===========================================
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"0hhsrr","otp":"750948"}'
+
+Response:
+{"message":"OTP verified","sessionId":"0hhsrr"}
+
+===========================================
+STEP 3: GET TOKEN
+===========================================
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNvbmthcmRoZWVyYWo1NDRAZ21haWwuY29tIiwic2Vzc2lvbklkIjoiMGhoc3JyIiwiaWF0IjoxNzcwODMyMDg0LCJleHAiOjE3NzA4MzI5ODR9.v0vdDFVEvTB5JXYbyMatG7H6Y_M1iPD800UqTOAGdgo","expires_in":900}
+
+===========================================
+STEP 4: ACCESS PROTECTED ROUTE
+===========================================
+Command:
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNvbmthcmRoZWVyYWo1NDRAZ21haWwuY29tIiwic2Vzc2lvbklkIjoiMGhoc3JyIiwiaWF0IjoxNzcwODMyMDg0LCJleHAiOjE3NzA4MzI5ODR9.v0vdDFVEvTB5JXYbyMatG7H6Y_M1iPD800UqTOAGdgo" \
+  http://localhost:3000/protected
+
+Response:
+{"message":"Access granted","user":{"email":"sonkardheeraj544@gmail.com","sessionId":"0hhsrr","iat":1770832084,"exp":1770832984},"success_flag":"FLAG-c29ua2FyZGhlZXJhajU0NEBnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="}
+
+===========================================
+SUCCESS FLAG OBTAINED:
+FLAG-c29ua2FyZGhlZXJhajU0NEBnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ=
+===========================================
+
+BUGS FIXED:
+1. Logger Middleware - Added missing next() call
+2. Login Endpoint - Added OTP to console log output
+3. Server.js - Added cookieParser() middleware
+4. Token Endpoint - Changed to read session from cookies instead of Authorization header
+5. Auth Middleware - Added missing next() call after JWT verification
+
+All 4 tasks completed successfully!
